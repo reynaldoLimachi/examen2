@@ -1,0 +1,54 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="m-0">Mis Tareas</h2>
+    <a href="{{ url_for('tareas_controller.add') }}" class="btn btn-success">Agregar Tarea</a>
+</div>
+
+<table class="table table-bordered table-striped shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tarea in tareas %}
+        <tr>
+            <td>{{ tarea['id'] }}</td>
+            <td>{{ tarea['title'] }}</td>
+            <td>{{ tarea['description'] }}</td>
+            <td>
+                {% if tarea['completed'] == 1 %}
+                    <span class="badge bg-success">Completada</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Pendiente</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('tareas_controller.edit', id=tarea['id']) }}" class="btn btn-sm btn-warning">
+                    <i class="bi bi-pencil">Editar</i>
+                </a>
+                <a href="{{ url_for('tareas_controller.delete', id=tarea['id']) }}" 
+                   onclick="return confirm('¿Eliminar tarea?')" 
+                   class="btn btn-sm btn-danger">
+                    <i class="bi bi-trash">Eliminar</i>
+                </a>
+                {% if tarea['completed'] == 0 %}
+                <a href="{{ url_for('tareas_controller.complete', id=tarea['id']) }}" class="btn btn-sm btn-success">
+                    <i class="bi bi-check2-circle">Entregar tarea</i>
+                </a>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5" class="text-center">No tienes tareas registradas.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

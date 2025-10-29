@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="text-center mt-5">
+    <h2>Bienvenido, {{ usuario }}</h2>
+    <p class="lead">Gestiona tus tareas de forma sencilla y organizada.</p>
+    <a href="{{ url_for('tareas_controller.index') }}" class="btn btn-primary btn-lg mt-3">
+        Ver mis Tareas
+    </a>
+</div>
+{% endblock %}
